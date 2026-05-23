@@ -46,7 +46,7 @@ start "MAQ TUNNEL" powershell -NoExit -Command "Set-Location '%CD%'; npx localtu
 timeout /t 2 /nobreak >nul
 
 echo [3/3] Abriendo app local...
-start "" "http://localhost:3000/wa_api/chat.html"
+start "" "http://localhost:3000/wa_api/index.html"
 
 echo.
 echo -------------------- DATOS PARA META -----------------------

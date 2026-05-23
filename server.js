@@ -440,8 +440,8 @@ async function getFlatMessagesConversation(phone, limit = 300) {
 app.use('/wa_api', express.static(path.join(__dirname, 'wa_api')));
 app.get('/config.js', (_req, res) => res.sendFile(path.join(__dirname, 'config.js')));
 app.get('/firebase.js', (_req, res) => res.sendFile(path.join(__dirname, 'firebase.js')));
-app.get('/', (_req, res) => res.redirect('/wa_api/chat.html'));
-app.get('/index.html', (_req, res) => res.redirect('/wa_api/chat.html'));
+app.get('/', (_req, res) => res.redirect('/wa_api/index.html'));
+app.get('/index.html', (_req, res) => res.redirect('/wa_api/index.html'));
 
 app.get('/health', (_req, res) => {
   res.json({ ok: true, adminDb: !!db, projectId: admin.apps[0]?.options?.credential?.projectId || null });
@@ -1301,7 +1301,7 @@ app.use((req, res) => {
   if (apiPrefixes.some((prefix) => String(req.path || '').startsWith(prefix))) {
     return res.status(404).json({ ok: false, error: 'API endpoint no encontrado', path: req.path });
   }
-  return res.redirect('/wa_api/chat.html');
+  return res.redirect('/wa_api/index.html');
 });
 
 app.listen(PORT, () => {

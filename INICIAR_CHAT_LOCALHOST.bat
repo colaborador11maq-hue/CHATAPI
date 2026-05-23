@@ -36,11 +36,12 @@ for /f "tokens=5" %%P in ('netstat -ano ^| findstr /R /C:":3000 .*LISTENING"') d
 start "CHAT NODE LOCALHOST" cmd /k "cd /d "%CD%" && npm start"
 
 timeout /t 2 /nobreak >nul
-start "" "http://localhost:3000/wa_api/chat.html"
+start "" "http://localhost:3000/wa_api/index.html"
 
 echo.
-echo [OK] Chat abierto en: http://localhost:3000/wa_api/chat.html
+echo [OK] Chat abierto en: http://localhost:3000/wa_api/index.html
 echo [OK] Health check: http://localhost:3000/health
+
 echo.
 echo Deja abierta la ventana "CHAT NODE LOCALHOST" para mantener el servidor encendido.
 echo.
